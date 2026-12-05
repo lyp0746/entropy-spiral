@@ -18,13 +18,13 @@ BACK = [
     ('本系列（九本书）', 'back_popular_guide.html', 'apxp'),
     ('后记\u3000方法论的自限性与伦理立场', 'back_postscript.html', 'apxp'),
     ('术语表', 'back_glossary.html', 'apxg'),
+    ('参考文献', 'back_references.html', 'apxr'),
     ('附录 A\u3000形式化与证明', 'appendix_a.html', 'apxA'),
-    ('附录 B\u3000数据与案例', 'appendix_b.html', 'apxB'),
+    ('附录 B\u3000数据与复现', 'appendix_b.html', 'apxB'),
     ('附录 C\u3000协议与稳健性', 'appendix_c.html', 'apxC'),
     ('附录 D\u3000可证伪登记簿', 'appendix_d.html', 'apxD'),
-    ('附录 E\u3000增补：上游、边界与对话', 'appendix_e.html', 'apxE'),
-    ('附录 F\u3000补编：数据、案例与登记', 'appendix_f.html', 'apxF'),
-    ('参考文献', 'back_references.html', 'apxr'),
+    ('附录 E\u3000工具与清单', 'appendix_e.html', 'apxE'),
+    ('附录 F\u3000否证线总表', 'appendix_f.html', 'apxF'),
 ]
 
 # 特性开关：默认全关；打开即改变版式，改前先量页数

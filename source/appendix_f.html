@@ -1,7 +1,7 @@
-<h2 class="chapter">附录 F　补编：数据、案例与登记</h2>
+<h2 class="chapter">附录 F　否证线总表</h2>
 <div class="box"><p>本附录收存由正文迁出的数据索引、案例与登记接口；它们是证据与工具，不是论述。</p></div>
 
-<h3>F.4　数据源索引</h3>
+<h3>F.1　数据源索引</h3>
 <table class="nat">
 <caption class="cap"><b>表 F.1　本书使用的主要数据源</b></caption>
 <tr><th class="l">数据</th><th class="l">来源</th><th class="l">获取方式</th><th class="l">质量</th></tr>
@@ -26,7 +26,7 @@
 </table>
 <div class="datasrc"><b>说明：</b>证据等级 A＝官方统计可直接复现；B＝公开估算、口径稳定；C＝稀疏或构造性序列，仅可用于方向判断。<b>使用须遵守各来源许可；出版前应核校最新版本。</b></div>
 
-<h3>F.12　Θ 代理的数据收集偏差审计（由第 5 章移入）</h3>
+<h3>F.2　Θ 代理的数据收集偏差审计（由第 5 章移入）</h3>
 
 <p class="lead">本节承接第 5 章警告 5.9.1（代理高度共线），回答一个更难的反驳：<b>共同上升会不会只是共同的“数据收集偏差”？</b>正文因篇幅只保留结论，完整的口径排查与独立源对照在此登记，供复核。</p>
 
@@ -51,7 +51,7 @@
 <tr><td class="l">P5 企业集中度</td><td class="l">指数权重（公开市场）</td><td class="l">行业 CR4／HHI 的学术数据库；SEC 申报</td><td class="l">部分一致（上升集中在网络效应行业，非全面）</td><td>A/B</td></tr>
 <tr><td class="l">P6 债务／GDP</td><td class="l">IMF Global Debt Monitor</td><td class="l">BIS 信用统计；各国财政部债务公报</td><td class="l">一致（水平差异来自口径，方向一致）</td><td>A</td></tr>
 </table>
-<div class="datasrc"><b>数据来源：</b>详见附录 数据与案例 表 F.1。<b>证据等级：</b>税收与申报类为 A，调查与榜单类为 B。<b>注释：</b>独立源方向一致，<b>降低了“共同数据偏差制造共同趋势”的可能性，但不完全排除它</b>；因此本节不把交叉验证当作证明，只当作对共线警告的限定。</div>
+<div class="datasrc"><b>数据来源：</b>详见附录 B 表 F.1。<b>证据等级：</b>税收与申报类为 A，调查与榜单类为 B。<b>注释：</b>独立源方向一致，<b>降低了“共同数据偏差制造共同趋势”的可能性，但不完全排除它</b>；因此本节不把交叉验证当作证明，只当作对共线警告的限定。</div>
 
 <p>此外，学术元数据库、NGO／国际组织报告与企业级申报构成三类非官方验证源；它们立场各异，因而不太可能与官方统计共享同一偏差方向。</p>
 
@@ -81,7 +81,7 @@
 </table>
 <div class="datasrc"><b>方法：</b>逐代理 z 分数后相关矩阵特征分解；有效维数 N<sub>eff</sub>=K²/Σλ²；平行分析（2000 次随机模拟的 95 分位）与 Kaiser 准则（λ&gt;1）在水平口径下均只保留 <b>1</b> 个成分。<b>证据等级：</b>C（统计量合成，输入含 B 级近似序列）。<b>关键读法：</b>（一）水平序列 PCA 表明五个代理几乎只测一个维度（N<sub>eff</sub>≈1.2），所以“六个代理＝六份独立证据”不成立，V 的 Θ 分量应读作一条综合轴；（二）一阶差分剔除共同趋势后，PC1 仍占 60.9%、N<sub>eff</sub>≈2.4，说明共同结构并非纯趋势假象，但也不再是单一维度；<b>（三）差分后企业集中度与债务的载荷变号</b>，提示“去趋势后的短期共动”包含方向相反的分量，不得把它当作 Θ 的短期信号。<b>结论：</b>代理测的是“一个主导过程 + 二至三个次要维度”的混合，主导过程约占七成到九成方差。本节不改变第 5 章的方向判断，只进一步收窄其可声称的精度。</div>
 
-<h3>F.17　数据刷新工作流</h3>
+<h3>F.3　数据刷新工作流</h3>
 <p>监测体系的价值在于<b>可更新</b>。推荐流程：</p>
 <ol>
 <li>每季度重跑 <code>fetch_and_inject.py</code> 与 <code>fetch_imf.py</code>（API 数据），自动刷新。</li>
@@ -91,7 +91,7 @@
 </ol>
 <div class="datasrc"><b>设计原则：</b>数据与正文分离（占位符 <code>&#123;&#123;D:...&#125;&#125;</code> → <code>injected.json</code>）；因此更新数据无需改动正文，只需重跑脚本与构建。</div>
 
-<h3>F.5　适用性速查</h3>
+<h3>F.4　适用性速查</h3>
 
 <p><b>第一步：识别冲击类型。</b>若冲击具有“单点／单国／明确的 Hazard 定义／可界定受害范围”四个特征，则框架适用；若冲击是“全球同时失效”或“Hazard 为多种可能的不确定组合”，则应先拆分为多个情景，或改用政治判断。</p>
 
@@ -107,7 +107,7 @@
 </table>
 <div class="datasrc"><b>规则：</b>4—5 个 ✓ → 完整框架，Risk 估计的序数精度较高；2—3 个 ✓ → 部分框架，只能排序；0—1 个 ✓ 或出现 ✗ → <b>不使用框架</b>，改用情景分岔与政治判断（表 13.3）。</div>
 
-<h3>F.13　政策决策矩阵</h3>
+<h3>F.5　政策决策矩阵</h3>
 
 <p>当诊断给出高风险，下一步是选择政策。图 F.1 给出六类冲击与七种政策选项的对应关系。矩阵的核心信息是：<b>大多数冲击的“首选政策”彼此不同；而两种被直觉偏爱的工具——价格管制与资本管制——在多数情形下是次优甚至有害的。</b></p>
 
@@ -129,7 +129,7 @@
 <div class="warning"><span class="bt">警告 F.4.1　两种直觉偏爱的工具为何常常有害</span>
 <b>价格管制</b>：在供应紧张时强制低价，会使生产者退出、库存进一步枯竭，反而延长短缺（2021—2022 年芯片短缺期间的经验）。<b>资本管制</b>：在外资撤离时限制出金，会立即触发评级下调与长期融资成本上升，把短期危机延长为长期不信任（2010 年希腊、2015 年阿根廷的经验）。<b>它们的问题不在于目标错误，而在于工具与系统反应不匹配——在高耦合系统中，工具的后果由系统决定，而非由意图决定。</b></div>
 
-<h3>F.18　可得数据总表（全球与美国，主观测窗口 1980—2024）</h3>
+<h3>F.6　可得数据总表（全球与美国，主观测窗口 1980—2024）</h3>
 
 <p><b>观测窗口统一声明：</b>本书的<b>主观测窗口为 1980—2024（45 年）</b>；表中出现的 1970 年代或 2025 年数据，均作为“历史延伸”或“最新数据”单独标注，不计入主观测窗口（详见“理论地图”第 8 节）。下表只收录“官方统计或稳定公开估算、口径可复现”的指标（质量 A/B）。它不提供新的因果结论，只把正文分散引用的数值集中呈现，方便横向比对。所有数值均为百分比（除注明者外）。</p>
 
@@ -224,7 +224,7 @@
 <tr><td class="l">表 3.3、3.5、3.6</td><td class="l">三通道特征、五类反馈通道、反馈拓扑同构类</td><td class="l">说明性／理论分类</td><td class="l">仅方向，不可引用数值</td></tr>
 <tr><td class="l">表 5.5、5.6</td><td class="l">行业集中度、前现代垄断／地租估计</td><td class="l">量级示意</td><td class="l">不可引用数值</td></tr>
 <tr><td class="l">表 6.2</td><td class="l">三系统 I 与 Θ 的示意定位</td><td class="l">量级示意</td><td class="l">不可精确比较</td></tr>
-<tr><td class="l">附录 数据与案例 表 C.6；图 7.1、7.2</td><td class="l">κ 三维度示意轨迹与通道</td><td class="l">构造序列</td><td class="l">正式出版须以官方序列替换</td></tr>
+<tr><td class="l">附录 B 表 C.6；图 7.1、7.2</td><td class="l">κ 三维度示意轨迹与通道</td><td class="l">构造序列</td><td class="l">正式出版须以官方序列替换</td></tr>
 <tr><td class="l">表 8.2、8.3</td><td class="l">V 的权重方案与先验区间</td><td class="l">先验范围</td><td class="l">待敏感性检验</td></tr>
 <tr><td class="l">表 9.1—9.8；图 9.1—9.3</td><td class="l">三案例基准、节点索引、债务情景</td><td class="l">指示性赋值</td><td class="l">结构指标，非风险概率</td></tr>
 <tr><td class="l">表 E.1</td><td class="l">诊断模板填写范例</td><td class="l">指示性</td><td class="l">仅示例</td></tr>
@@ -255,7 +255,7 @@
 
 <h3>F.12　五因素 + 时间的诊断清单</h3>
 
-<p>表 F.14 给出每个因素的“可操作定义、数据源、常见错误”。它是附录 增补：上游、边界与对话.7 诊断模板在时间维度上的扩充版。</p>
+<p>表 F.14 给出每个因素的“可操作定义、数据源、常见错误”。它是附录 E 诊断模板在时间维度上的扩充版。</p>
 
 <table class="nat">
 <caption class="cap"><b>表 F.14　因素诊断清单</b></caption>
@@ -332,7 +332,7 @@
 <tr><td class="l">同行评审与制度认可</td><td class="l">月—年</td><td class="l">未完成</td></tr>
 <tr><td class="l">评价制度修订</td><td class="l">年</td><td class="l">尚在讨论</td></tr>
 </table>
-<div class="datasrc"><b>性质：</b>公开事件整理（质量 B/C）。<b>注释：</b>这是四个案例中“纯粹时间”最强的一个：没有资源短缺，只有验证速度跟不上生成速度。触发事件（2026-10-06）已发生，但“热度窗口内完成独立验证的比例”仍待核销（附录 可证伪登记簿.6、表 C.5）。</div>
+<div class="datasrc"><b>性质：</b>公开事件整理（质量 B/C）。<b>注释：</b>这是四个案例中“纯粹时间”最强的一个：没有资源短缺，只有验证速度跟不上生成速度。触发事件（2026-10-06）已发生，但“热度窗口内完成独立验证的比例”仍待核销（附录 D、表 C.5）。</div>
 
 <h3>F.15　V 的合成算法、权重来源与 ±20% 灵敏度分析</h3>
 
@@ -380,7 +380,7 @@ V 是<b>一个依机制权重合成的指标</b>，权重来自理论而非拟�
 <li><code>parse_chapter8_inputs.py</code> —— 解析 Brent 日度与 WGI xlsx。</li>
 <li><code>theta_sensitivity.py</code> —— Θ 六重代理的趋势、合成、留一、相关矩阵与<b>主成分／因子分析</b>（表 5.2—5.4、5.4b，图 5.1、5.2；结果含 <code>theta_sensitivity.json</code> 的 <code>pca</code> 字段）。</li>
 <li><code>tau_sensitivity.py</code> —— τ = T<sub>min</sub>/T<sub>available</sub> 的蒙特卡洛不确定性传播（表 14.6、14.7；图 14.3；结果含 <code>tau_sensitivity.json</code>）。</li>
-<li><code>fetch_preregistration_baseline.py</code> —— 抓取 B1—B3 的机器快照（WB／Comtrade 公共预览／arXiv；附录 可证伪登记簿 表 D.4；结果 <code>docs/preregistration/baseline_snapshot.json</code>）。</li>
+<li><code>fetch_preregistration_baseline.py</code> —— 抓取 B1—B3 的机器快照（WB／Comtrade 公共预览／arXiv；附录 D 表 D.4；结果 <code>docs/preregistration/baseline_snapshot.json</code>）。</li>
 <li><code>fetch_seshat.py</code> —— 抽取中国政体序列（表 2.3、图 2.2）。</li>
 <li><code>kappa_nodes.py</code> —— κ 脆弱节点的 V 应用与 γ 敏感性（表 9.2b、图 9.1）。</li>
 <li><code>fetch_kappa_wdi.py</code> —— World Bank WDI 贸易／能源／燃料真实序列（κ 分量，质量 A）。</li>
@@ -388,12 +388,12 @@ V 是<b>一个依机制权重合成的指标</b>，权重来自理论而非拟�
 <li><code>fetch_eu_gas_dependence.py</code> —— Eurostat 欧盟自俄天然气进口份额（表 9.3c，质量 A）。</li>
 <li><code>fetch_debt_rg.py</code> —— FRED + World Bank 的 r−g 真实输入（表 9.7c，r/g 为质量 A）。</li>
 <li><code>fetch_debt_gdp.py</code> —— IMF WEO（经 FRED）广义政府债务/GDP（表 9.7c，质量 A）。</li>
-<li><code>food_energy_validation.py</code> —— 粮食（FAOSTAT）与能源（WB+快速验证集）跨域检验（附录 协议与稳健性，质量 C）。</li>
-<li><code>axis_independence.py</code> —— 三轴相关结构与测量审计（附录 协议与稳健性.6）。</li>
-<li><code>food_trade_diversification.py</code> —— 买家集中度与替代性的商品特异性（附录 协议与稳健性.7，需 TM 数据）。</li>
-<li><code>fetch_psd_reserves.py</code> —— 粮食期末库存与缓冲月数（附录 协议与稳健性.7.1，USDA PS&D）。</li>
-<li><code>make_figures_domains.py</code> —— 附录 协议与稳健性 的矢量插图（图 C.1、F.16）。</li>
-<li><code>make_figures_extended.py</code> —— 第 4、7、11—14 章与附录 数据与案例/G 的矢量插图。</li>
+<li><code>food_energy_validation.py</code> —— 粮食（FAOSTAT）与能源（WB+快速验证集）跨域检验（附录 C，质量 C）。</li>
+<li><code>axis_independence.py</code> —— 三轴相关结构与测量审计（附录 C）。</li>
+<li><code>food_trade_diversification.py</code> —— 买家集中度与替代性的商品特异性（附录 C，需 TM 数据）。</li>
+<li><code>fetch_psd_reserves.py</code> —— 粮食期末库存与缓冲月数（附录 C.1，USDA PS&D）。</li>
+<li><code>make_figures_domains.py</code> —— 附录 C 的矢量插图（图 C.1、F.16）。</li>
+<li><code>make_figures_extended.py</code> —— 第 4、7、11—14 章与附录 B/G 的矢量插图。</li>
 <li><code>v_timeseries.py</code> —— 2000—2024 年 V(t) 真实序列（表 9.5、图 9.3）。</li>
 <li><code>make_figures.py</code> —— 生成矢量插图（图 2.2、5.2、5.3、9.2、E.1）。</li>
 <li><code>export_figures.py</code> —— 导出高分辨率 PNG 备份。</li>
@@ -441,7 +441,7 @@ V 是<b>一个依机制权重合成的指标</b>，权重来自理论而非拟�
 <tr><td class="l"><b>可参考</b>（质量 B）</td><td class="l">严谨学者或机构估算，方法公开但依赖假设</td><td class="l">WID／Saez–Zucman（财富份额）、Seshat（历史政体）、市值整理</td><td class="l">作方向证据；多条一致时可信度上升</td><td class="l">不要当作精确水平引用</td></tr>
 <tr><td class="l"><b>只能当方向</b>（质量 C）</td><td class="l">量级估计、构造序列或先验赋值，换一个假设就可能变形</td><td class="l">本书各案例的指标性赋值、权重合成、章节示意表</td><td class="l">作结构与排序的演示；判断“哪个更危险”</td><td class="l">绝不引用具体数值；换口径可能反转</td></tr>
 </table>
-<div class="datasrc"><b>性质：</b>数据可读性说明（非实证内容）。<b>注释：</b>全书 C 级内容集中在附录 数据与案例 表 C.2；凡 C 级处，标题与脚注双重标注。</div>
+<div class="datasrc"><b>性质：</b>数据可读性说明（非实证内容）。<b>注释：</b>全书 C 级内容集中在附录 B 表 C.2；凡 C 级处，标题与脚注双重标注。</div>
 
 <p>把同一标准用到不同地区，会看到一个必须说清楚的<u>地域偏向</u>：本书的 A 级数据大多来自欧美，中国的案例多为 B/C 级，前现代数据更依赖学术编码（质量 C）。这不是可以靠“多写几段”弥补的问题，而是数据可得性的结构事实——因此本书把它当作一项已知局限公开，而不是隐藏。</p>
 
@@ -463,7 +463,7 @@ V 是<b>一个依机制权重合成的指标</b>，权重来自理论而非拟�
 <table class="nat">
 <caption class="cap"><b>表 F.25　数据可得性评级与数据缺口</b></caption>
 <tr><th class="l">指标</th><th class="l">层次</th><th class="l">可得性</th><th class="l">原因</th><th class="l">获取路径</th></tr>
-<tr><td class="l">贸易/GDP、FDI/GDP、Gini、政府债务</td><td class="l">Θ、κ</td><td class="l">已获取（A/B）</td><td class="l">开放数据库</td><td class="l">World Bank / IMF API（见附录 数据与案例）</td></tr>
+<tr><td class="l">贸易/GDP、FDI/GDP、Gini、政府债务</td><td class="l">Θ、κ</td><td class="l">已获取（A/B）</td><td class="l">开放数据库</td><td class="l">World Bank / IMF API（见附录 B）</td></tr>
 <tr><td class="l">商品进口 HHI、能源依赖</td><td class="l">κ</td><td class="l">已获取（A）</td><td class="l">UN Comtrade / Eurostat</td><td class="l">已可复现（<code>fetch_hhi_comtrade.py</code> 等）</td></tr>
 <tr><td class="l">制度反应时间（各国对标）</td><td class="l">I₂</td><td class="l">可获取但需逐案例整理</td><td class="l">分散于新闻档案与政府公报</td><td class="l">建立“信息出现→决议→执行”案例库（1—2 周/国）</td></tr>
 <tr><td class="l">信息失真程度</td><td class="l">I₃</td><td class="l">结构性不可得（多数国家）</td><td class="l">涉及政府内部数据与保密</td><td class="l">历史档案解密、匿名访谈、间接代理（报告偏差）</td></tr>
@@ -475,7 +475,7 @@ V 是<b>一个依机制权重合成的指标</b>，权重来自理论而非拟�
 </table>
 <div class="datasrc"><b>性质：</b>可得性评估（方法论，质量 C）。<b>注释：</b>本表是“数据缺口登记”，不是“免责声明”。<b>凡 C 级与缺口项，正文均已标注方向性，不作精确引用。</b></div>
 
-<p>下表把写作时（2026-10）已公开报道、且与本书各轴对应的近期事件集中列出。它的置入位置（附录 数据与案例，而非正文论证）本身就是一个声明：<b>它们是“定向核对”，不是“证据”。</b></p>
+<p>下表把写作时（2026-10）已公开报道、且与本书各轴对应的近期事件集中列出。它的置入位置（附录 B，而非正文论证）本身就是一个声明：<b>它们是“定向核对”，不是“证据”。</b></p>
 
 <table class="nat">
 <caption class="cap"><b>表 F.26　近期事件与方向性读数（2025—2026，质量 C）</b></caption>
