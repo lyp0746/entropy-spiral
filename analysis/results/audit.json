@@ -1,11 +1,11 @@
 {
   "A1_terms": {
     "租佃份额": {
-      "total": 26,
+      "total": 27,
       "by_chapter": [
         [
           "ch02.html",
-          1
+          2
         ],
         [
           "ch03.html",
@@ -161,11 +161,11 @@
       "first": "ch01.html"
     },
     "组织复杂度": {
-      "total": 16,
+      "total": 17,
       "by_chapter": [
         [
           "ch02.html",
-          1
+          2
         ],
         [
           "ch06.html",
@@ -187,7 +187,7 @@
       "first": "ch02.html"
     },
     "地缘耦合": {
-      "total": 15,
+      "total": 16,
       "by_chapter": [
         [
           "ch01.html",
@@ -195,7 +195,7 @@
         ],
         [
           "ch02.html",
-          2
+          3
         ],
         [
           "ch03.html",
@@ -271,7 +271,7 @@
       "first": "ch01.html"
     },
     "螺旋": {
-      "total": 81,
+      "total": 82,
       "by_chapter": [
         [
           "ch01.html",
@@ -279,7 +279,7 @@
         ],
         [
           "ch02.html",
-          55
+          56
         ],
         [
           "ch03.html",
@@ -297,7 +297,7 @@
       "first": "ch01.html"
     },
     "相空间": {
-      "total": 18,
+      "total": 19,
       "by_chapter": [
         [
           "ch01.html",
@@ -305,7 +305,7 @@
         ],
         [
           "ch02.html",
-          10
+          11
         ],
         [
           "ch12.html",
