@@ -1557,6 +1557,7 @@
     ],
     "14": [
       "ch03.html",
+      "ch05.html",
       "ch06.html",
       "ch10.html",
       "ch11.html",
@@ -3131,6 +3132,7 @@
       "ch02.html",
       "ch05.html",
       "ch06.html",
+      "ch07.html",
       "ch11.html"
     ],
     "5.5": [
@@ -3142,7 +3144,8 @@
     ],
     "5.7": [
       "ch02.html",
-      "ch05.html"
+      "ch05.html",
+      "ch07.html"
     ],
     "5.8": [
       "ch05.html",
