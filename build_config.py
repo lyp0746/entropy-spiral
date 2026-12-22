@@ -15,7 +15,7 @@ FRONT = [
 
 BACK = [
     ('结语\u3000承认与启蒙', 'back_epilogue.html', 'apxe'),
-    ('本系列（九本书）', 'back_popular_guide.html', 'apxp'),
+    ('本系列', 'back_popular_guide.html', 'apxs'),
     ('后记\u3000方法论的自限性与伦理立场', 'back_postscript.html', 'apxp'),
     ('术语表', 'back_glossary.html', 'apxg'),
     ('参考文献', 'back_references.html', 'apxr'),

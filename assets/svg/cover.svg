@@ -1,22 +1,23 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1414" width="1000" height="1414">
 <rect width="1000" height="1414" fill="#f7f4ec"/><rect x="0" y="0" width="1000" height="10" fill="#b8862f"/>
-<circle cx="810" cy="520" r="60" fill="none" stroke="#d8cfbc" stroke-width="1" opacity="0.45"/>
-<circle cx="810" cy="520" r="98" fill="none" stroke="#d8cfbc" stroke-width="1" opacity="0.45"/>
-<circle cx="810" cy="520" r="136" fill="none" stroke="#d8cfbc" stroke-width="1" opacity="0.45"/>
-<circle cx="810" cy="520" r="174" fill="none" stroke="#d8cfbc" stroke-width="1" opacity="0.45"/>
-<circle cx="810" cy="520" r="212" fill="none" stroke="#d8cfbc" stroke-width="1" opacity="0.45"/>
-<circle cx="810" cy="520" r="250" fill="none" stroke="#d8cfbc" stroke-width="1" opacity="0.45"/>
-<line x1="72" y1="760" x2="880" y2="760" stroke="#e2dac9" stroke-width="1"/>
-<line x1="72" y1="784" x2="820" y2="784" stroke="#e2dac9" stroke-width="1"/>
-<line x1="72" y1="808" x2="760" y2="808" stroke="#e2dac9" stroke-width="1"/>
-<line x1="72" y1="832" x2="700" y2="832" stroke="#e2dac9" stroke-width="1"/>
-<line x1="72" y1="856" x2="640" y2="856" stroke="#e2dac9" stroke-width="1"/>
+<line x1="600" y1="500" x2="956" y2="500" stroke="#d8cfbc" stroke-width="1"/>
+<path d="M600,500 C650,382 700,382 748,500 C796,618 846,618 894,500 C910,460 934,440 956,430" fill="none" stroke="#b8862f" stroke-width="2.6"/>
+<path d="M600,500 C668,464 716,500 774,544 C832,588 886,560 956,500" fill="none" stroke="#c9bfa8" stroke-width="2" stroke-dasharray="10 8"/>
+<line x1="860" y1="330" x2="860" y2="672" stroke="#9c2b1f" stroke-width="2"/>
+<g stroke="#d8cfbc" stroke-width="1">
+<line x1="640" y1="488" x2="640" y2="512"/><line x1="710" y1="488" x2="710" y2="512"/>
+<line x1="780" y1="488" x2="780" y2="512"/><line x1="860" y1="488" x2="860" y2="512"/>
+<line x1="930" y1="488" x2="930" y2="512"/>
+</g>
+<text x="876" y="342" font-size="15" fill="#8a6d2f" letter-spacing="4">τ</text>
 <style>text{font-family:"Times New Roman","SimSun",serif}</style>
 <text x="72" y="120" font-size="19" fill="#8a6d2f" letter-spacing="3">有限系统的取舍　THE TRADEOFFS OF FINITE SYSTEMS</text>
-<text x="72" y="330" font-size="94" font-weight="700" fill="#1c1c1c">错位的时间</text>
-<line x1="76" y1="610" x2="620" y2="610" stroke="#b8862f" stroke-width="2"/>
-<text x="76" y="665" font-size="26" fill="#3a3a3a">为什么我们总是来不及：社会系统的时间错配与可控性</text>
-<text x="76" y="705" font-size="26" fill="#3a3a3a">边界</text>
+<text x="72" y="330" font-size="96" font-weight="700" fill="#1c1c1c">错位的时间</text>
+<text x="74" y="392" font-size="20" fill="#8a6d2f" letter-spacing="2">DESYNCHRONIZED TIMES</text>
+<line x1="76" y1="600" x2="620" y2="600" stroke="#b8862f" stroke-width="2"/>
+<text x="76" y="655" font-size="27" fill="#3a3a3a">为什么我们总是来不及</text>
+<text x="76" y="700" font-size="22" fill="#5a5a5a">社会系统的时间错配与可控性边界</text>
+<text x="76" y="742" font-size="15" fill="#8a6d2f" letter-spacing="1">TEMPORAL MISMATCH AND THE BOUNDARY OF CONTROLLABILITY</text>
 <text x="72" y="1150" font-size="30" fill="#1c1c1c">李毅芃　著</text>
 <text x="72" y="1370" font-size="16" fill="#8a6d2f">2026 · CC BY 4.0</text>
 </svg>
