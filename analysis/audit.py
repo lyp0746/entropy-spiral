@@ -138,32 +138,102 @@ for c in CHAPTERS:
 R["A5_section_refs"] = {k: sorted(set(v)) for k, v in sorted(sec_refs.items())}
 
 # ---------------------------------------------------------------- A6 参考文献
+# 章节文献区标题有两种写法：“本章参考文献”（附录）与“N　本章文献（引用与延伸）”（正文章）。
+REF_HEADING = re.compile(r"<h3[^>]*>[^<]*(?:本章文献|本章参考文献)[^<]*</h3>")
+REF_DIV = re.compile(r'<div class="refs">(.*?)</div>', re.S)
+# 条目形如“Acemoglu, D., & Robinson, J. A. (2012)…”或“★ Cohen, S. B. (2015)…”
+REF_ENTRY = re.compile(r"\s*(?:★\s*)?([A-Z][A-Za-z\-]+).*?\((\d{4})")
+
+
+def parse_refs(block):
+    """把 <div class="refs"> 内的条目解析为 {姓氏: {年份}}。"""
+    out = defaultdict(set)
+    for para in re.findall(r"<p(?:[^>]*)>(.*?)</p>", block, re.S):
+        t = strip_tags(para).strip()
+        r = REF_ENTRY.match(t)
+        if r:
+            out[r.group(1)].add(r.group(2))
+    return out
+
+
+cit_by_chap = {}
 cit_en = defaultdict(set)
 cit_cn = defaultdict(set)
 for c in CHAPTERS:
     if c not in texts:
         continue
+    per = defaultdict(set)
     for m in re.finditer(r"(?<![A-Za-z\-]\s)([A-Z][A-Za-z\-]+)(?:\s*(?:&|and|等|，|,)\s*[A-Za-z\-]+)?\s*\((\d{4})\)", texts[c]):
-        cit_en[m.group(1)].add(m.group(2))
+        per[m.group(1)].add(m.group(2))
     for m in re.finditer(r"（([A-Z][A-Za-z\-]+)[，,]\s*(\d{4})）", texts[c]):
-        cit_en[m.group(1)].add(m.group(2))
+        per[m.group(1)].add(m.group(2))
+    cit_by_chap[c] = per
+    for k, v in per.items():
+        cit_en[k] |= v
+
 refs_defined = defaultdict(set)
 for c in CHAPTERS:
     if c not in docs:
         continue
-    m = re.search(r'<h3>本章参考文献</h3>(.*?)</div>', docs[c], re.S)
+    m = REF_HEADING.search(docs[c])
     if not m:
-        m = re.search(r'<h3>本章参考文献</h3>(.*?)$', docs[c], re.S)
-    if m:
-        # 逐条 <p> 解析，避免把“书名/副标题”误当作者
-        for para in re.findall(r'<p>(.*?)</p>', m.group(1), re.S):
-            t = re.sub(r"<[^>]+>", "", para)
-            r = re.match(r"\s*(?<![A-Za-z\-]\s)([A-Z][A-Za-z\-]+).*?\((\d{4})\)", t)
-            if r:
-                refs_defined[r.group(1)].add(r.group(2))
+        continue
+    tail = docs[c][m.end():]
+    d = REF_DIV.search(tail)
+    block = d.group(1) if d else tail
+    for k, v in parse_refs(block).items():
+        refs_defined[k] |= v
+
+refs_global = defaultdict(set)
+GLOBAL_REF = os.path.join(CONTENT, "back_references.html")
+if os.path.exists(GLOBAL_REF):
+    with open(GLOBAL_REF, encoding="utf-8") as f:
+        gd = f.read()
+    d = REF_DIV.search(gd)
+    if d:
+        refs_global = parse_refs(d.group(1))
+
 R["A6_cited"] = {k: sorted(v) for k, v in sorted(cit_en.items())}
 R["A6_defined"] = {k: sorted(v) for k, v in sorted(refs_defined.items())}
-R["A6_cited_not_defined"] = sorted(set(cit_en) - set(refs_defined))
+R["A6_defined_global"] = {k: sorted(v) for k, v in sorted(refs_global.items())}
+R["A6_cited_not_in_chapter"] = sorted(
+    "%s: %s(%s)" % (c, a, "/".join(sorted(y)))
+    for c, per in cit_by_chap.items() for a, y in per.items() if a not in refs_defined
+)
+R["A6_cited_not_defined"] = sorted(set(cit_en) - set(refs_defined) - set(refs_global))
+
+
+# 全书总表内部疑似重复条目（同一著作被列两次）
+def _ref_key(text):
+    years = tuple(sorted(re.findall(r"(\d{4})", text)))
+    parts = [p.strip() for p in text.split(".") if p.strip()]
+    # 定位年份所在段，其下一段即著作标题（年份置于末尾时取上一段）
+    yi = next((i for i, p in enumerate(parts) if re.search(r"\d{4}", p)), None)
+    if yi is None:
+        title = ""
+    elif yi + 1 < len(parts):
+        title = parts[yi + 1]
+    else:
+        title = parts[yi - 1] if yi > 0 else ""
+    title = re.sub(r"[^a-z0-9]", "", title.lower())
+    surname = re.match(r"[A-Z][A-Za-z\-]+", text.strip())
+    return (surname.group(0) if surname else ""), years, title
+
+
+dup_groups = []
+if refs_global and os.path.exists(GLOBAL_REF):
+    entries = [strip_tags(p).strip() for p in
+               re.findall(r"<p(?:[^>]*)>(.*?)</p>", REF_DIV.search(gd).group(1), re.S)]
+    entries = [e for e in entries if e]
+    for i in range(len(entries)):
+        for j in range(i + 1, len(entries)):
+            ka, kb = _ref_key(entries[i]), _ref_key(entries[j])
+            if ka[0] and ka[0] == kb[0] and ka[1] == kb[1]:
+                a, b = ka[2], kb[2]
+                if a and b and (a == b or a.startswith(b) or b.startswith(a)):
+                    dup_groups.append({"a": entries[i][:90], "b": entries[j][:90]})
+R["A6_global_duplicates"] = dup_groups
+R["A6_global_count"] = len(entries) if refs_global else 0
 
 # ---------------------------------------------------------------- A7 插图文件存在性
 img_missing = []
@@ -188,7 +258,8 @@ for c in CHAPTERS:
 R["A8_eq_malformed"] = eq_malformed
 
 # ---------------------------------------------------------------- A9 内部/调试字串
-BAD_PATTERNS = ["本机", "无网络", "TODO", "FIXME", "XXX", "DEBUG", "localhost"]
+BAD_PATTERNS = ["本机", "无网络", "TODO", "FIXME", "XXX", "DEBUG", "localhost",
+                "概念概念", "等级等级", "证据证据", "，，", "。。", "、、"]
 debug_hits = []
 for c in CHAPTERS:
     if c not in texts:
@@ -199,6 +270,64 @@ for c in CHAPTERS:
             debug_hits.append({"chapter": c, "pattern": pat,
                                "snippet": texts[c][s:m.end() + 22].strip()})
 R["A9_debug_strings"] = debug_hits
+
+# ---------------------------------------------------------------- A10 编号前缀一致性
+# 块标签形如“警告 8.10.1”“情景 10.8.1”“案例 6.1”“定义 5.3”：章号须等于所在章，
+# 警告与情景的三段编号中段须等于所在小节号（内容被搬动后常遗留旧编号）。
+LABEL_RE = re.compile(
+    r'(?:<span class="bt">|<span class="ct">|<div class="ct">)'
+    r"(定义|警告|命题|定理|引理|推论|情景|案例)\s*([A-Za-z0-9]+\.\d+(?:\.\d+)?)"
+)
+HEAD_RE = re.compile(r"<h[234][^>]*>(\d+\.\d+)")
+label_bad = []
+for c in CHAPTERS:
+    if c not in docs:
+        continue
+    ch = int(re.match(r"ch(\d+)", c).group(1))
+    heads = [(m.start(), m.group(1)) for m in HEAD_RE.finditer(docs[c])]
+    for m in LABEL_RE.finditer(docs[c]):
+        kind, num = m.group(1), m.group(2)
+        sec = None
+        for pos, s in heads:
+            if pos <= m.start():
+                sec = s
+            else:
+                break
+        parts = num.split(".")
+        head = parts[0]
+        if not head.isdigit() or int(head) != ch:
+            label_bad.append({"chapter": c, "section": sec, "label": "%s %s" % (kind, num),
+                              "issue": "章号不符"})
+        elif kind in ("警告", "情景") and len(parts) == 3 and sec:
+            if parts[1] != sec.split(".")[1]:
+                label_bad.append({"chapter": c, "section": sec, "label": "%s %s" % (kind, num),
+                                  "issue": "节号不符"})
+R["A10_label_numbering"] = label_bad
+
+# 同章同类标签重号（两块共用一个编号）
+seen_lab = defaultdict(list)
+for c in CHAPTERS:
+    if c not in docs:
+        continue
+    for m in LABEL_RE.finditer(docs[c]):
+        seen_lab[(c, m.group(1), m.group(2))].append(m.start())
+dup_labels = [{"chapter": k[0], "label": "%s %s" % (k[1], k[2]), "count": len(v)}
+              for k, v in seen_lab.items() if len(v) > 1]
+R["A10_duplicate_labels"] = dup_labels
+
+# ---------------------------------------------------------------- A11 章末文献覆盖
+ref_cov = []
+for c in CHAPTERS:
+    if c not in docs:
+        continue
+    has_block = bool(REF_HEADING.search(docs[c]))
+    cites = sorted(cit_by_chap.get(c, {}))
+    ref_cov.append({"chapter": c, "has_refs": has_block, "citations": cites})
+R["A11_refs_coverage"] = ref_cov
+R["A11_chapters_without_refs"] = [d["chapter"] for d in ref_cov if not d["has_refs"]]
+R["A11_chapters_without_refs_but_citing"] = [
+    d["chapter"] for d in ref_cov if not d["has_refs"] and d["citations"]
+]
 
 os.makedirs(OUT, exist_ok=True)
 with open(os.path.join(OUT, "audit.json"), "w", encoding="utf-8") as f:
@@ -250,8 +379,14 @@ L.append(f"- 无效章节引用：{R['A5_chapter_refs_invalid'] or '无'}")
 L.append(f"- 引用到的小节号数：{len(sec_refs)} 个")
 
 L.append("\n## 表 A6　参考文献\n")
-L.append(f"- 正文引用但章节参考表未列出的作者：{R['A6_cited_not_defined'] or '无'}")
-L.append(f"- 正文引用作者数：{len(R['A6_cited'])}；参考表作者数：{len(R['A6_defined'])}")
+L.append(f"- 全书总表条目数：{R['A6_global_count']}")
+L.append(f"- 正文引用作者数：{len(R['A6_cited'])}；章末文献作者数：{len(R['A6_defined'])}；总表作者数：{len(R['A6_defined_global'])}")
+L.append(f"- 正文引用但本章文献未列出的作者：{R['A6_cited_not_in_chapter'] or '无'}")
+L.append(f"- 正文引用但全书均未定义的作者：{R['A6_cited_not_defined'] or '无'}")
+L.append(f"- 总表疑似重复条目：{len(R['A6_global_duplicates'])} 组")
+for d in R["A6_global_duplicates"]:
+    L.append(f"  - A: {d['a']}")
+    L.append(f"    B: {d['b']}")
 
 L.append("\n## 表 A7　插图文件存在性\n")
 L.append(f"缺失的插图文件：{R['A7_images_missing'] or '无'}")
@@ -261,6 +396,16 @@ L.append(f"缺少 body/num 的公式块：{R['A8_eq_malformed'] or '无'}")
 
 L.append("\n## 表 A9　内部／调试字串扫描\n")
 L.append(f"检出的内部或调试字串（应为空）：{R['A9_debug_strings'] or '无'}")
+
+L.append("\n## 表 A10　块标签编号一致性\n")
+L.append(f"- 编号与所在章／节不符：{len(label_bad)} 处")
+for d in label_bad:
+    L.append(f"  - {d['chapter']}（{d['section']} 节）{d['label']}：{d['issue']}")
+L.append(f"- 同章同类重号：{R['A10_duplicate_labels'] or '无'}")
+
+L.append("\n## 表 A11　章末文献覆盖\n")
+L.append(f"- 无章末文献区的章：{R['A11_chapters_without_refs'] or '无'}")
+L.append(f"- 其中正文有作者—年份引用却无文献区：{R['A11_chapters_without_refs_but_citing'] or '无'}")
 
 with open(os.path.join(BOOK, "校对清单.md"), "w", encoding="utf-8") as f:
     f.write("\n".join(L))
@@ -274,8 +419,13 @@ print("表引用缺失：", R["A3_table_refs_missing_def"], "图引用缺失："
 print("未引用表：", R["A3_tables_unreferenced"], "未引用图：", R["A3_figures_unreferenced"])
 print("C 级片段数：", len(cgrade))
 print("无效章引用：", R["A5_chapter_refs_invalid"])
-print("引用未列文献：", R["A6_cited_not_defined"])
+print("引用未列文献（章末）：", R["A6_cited_not_in_chapter"])
+print("引用未列文献（全书）：", R["A6_cited_not_defined"])
+print("总表条目数：", R["A6_global_count"], "疑似重复：", len(R["A6_global_duplicates"]))
 print("缺失插图文件：", R["A7_images_missing"])
 print("异常公式块：", R["A8_eq_malformed"])
 print("内部／调试字串：", R["A9_debug_strings"])
+print("编号不符：", R["A10_label_numbering"], "重号：", R["A10_duplicate_labels"])
+print("无章末文献区的章：", R["A11_chapters_without_refs"],
+      "其中有引用的：", R["A11_chapters_without_refs_but_citing"])
 print("wrote 校对清单.md")

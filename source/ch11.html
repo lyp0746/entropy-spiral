@@ -93,10 +93,12 @@
 
 <h3 id="sec11-4">11.4　情景与监测的登记机制</h3>
 
-<p>第 9 章给出了情景与监测指标，并用式(9.1)做贝叶斯更新。但更新的合法性取决于一个前提：<b>似然必须在看到信号之前登记。</b>本节把它形式化。</p>
+<p>第 9 章给出了情景与监测指标，并用式(9.2)做贝叶斯更新。但更新的合法性取决于一个前提：<b>似然必须在看到信号之前登记。</b>本节把它形式化。</p>
 
-<div class="eq"><span class="body"><math display="block"><mi>L</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>|</mo><msub><mtext>情景</mtext><mi mathvariant="normal">k</mi></msub><mo>)</mo><mtext>必须在观测</mtext><msub><mi>s</mi><mi>t</mi></msub><mtext>之前写入登记簿；观测后仅执行</mtext><msub><mi>P</mi><mi>t</mi></msub><mo>(</mo><mi mathvariant="normal">k</mi><mo>)</mo><mo>∝</mo><msub><mi>P</mi><mi>t</mi><mo>−</mo><mn>1</mn></msub><mo>(</mo><mi mathvariant="normal">k</mi><mo>)</mo><mo>·</mo><mi>L</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>|</mo><mi mathvariant="normal">k</mi><mo>)</mo></math></span><span class="num">(11.1)</span></div>
-<p>上式表示：情景概率的更新只允许使用事先写定的似然，不允许在看到信号后修改“这个信号说明什么”。若允许事后修改似然，任何情景都能被解释，框架也就失去可否证性。</p>
+<p>形式化后只有两条：一条前置约束，一条更新式。约束是——给定情景 <math><mi>k</mi></math>，似然 <math><mi>L</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>|</mo><mi>k</mi><mo>)</mo></math> 必须在观测 <math><msub><mi>s</mi><mi>t</mi></msub></math> 之前写入登记簿，观测之后不得再改。</p>
+
+<div class="eq"><span class="body"><math display="block"><msub><mi>P</mi><mi>t</mi></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>∝</mo><msub><mi>P</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mi>k</mi><mo>)</mo><mo>·</mo><mi>L</mi><mo>(</mo><msub><mi>s</mi><mi>t</mi></msub><mo>|</mo><mi>k</mi><mo>)</mo></math></span><span class="num">(11.1)</span></div>
+<p>上式即第 9 章的更新式，只是把情景写成 <math><mi>k</mi></math>；它禁止的是在看到信号后修改“这个信号说明什么”。若允许事后修改似然，任何情景都能被解释，框架也就失去可否证性。</p>
 
 <table class="nat">
 <caption class="cap"><b>表 11.2　登记机制的“不可回调”规则</b></caption>
@@ -385,7 +387,7 @@
 
 <p>三个对照案例说明了三种不同的机制：<b>（一）AI 是红皇后的典型</b>——对手从少数几家增至数十家，算力与训练成本指数上升，而算力供应链高度集中（κ 高），因此 V 随加速而上升。<b>（二）冷战核武是“加速后停止”</b>——数量竞赛达到阈值后，因相对威慑饱和与政治谈判而减速，V 呈倒 U 形。<b>（三）民国是“度量反演”</b>——投入加速没有降低依赖，反而抬高了单点脆弱性，故 V 上升。</p>
 
-<div class="warning"><span class="bt">警告 8.9.1　不要给“历史会加速”背书</span>
+<div class="warning"><span class="bt">警告 11.11.1　不要给“历史会加速”背书</span>
 本节的结论是<b>否定性的开放结论</b>：我们既不能证明“竞争加速会导致崩溃”，也不能证明其反面。可确认的只有三条：<b>（1）红皇后效应在 AI 与军备竞赛中真实存在；（2）它在历史中常被度量反演与阈值饱和掩盖；（3）脆弱性是否上升，取决于系统能否及时改变度量标准（即降低依赖、缩短纠错时延）。</b>任何把本节读成“历史正在加速走向崩溃”的做法，都超出了证据。</div>
 
 <h4>11.11.5　对第 9 章的铺垫</h4>

@@ -341,7 +341,7 @@
 <div class="datasrc"><b>数据来源：</b>IMF DataMapper（HH_LS、NFC_LS、GGXWDG_NGDP）；World Bank WDI（FP.CPI.TOTL.ZG、FR.INR.RINR）。<b>证据等级：</b>A。<b>注释：</b>2023 年通胀回升至 {{D:us_inflation_2023}}%，2024 年回落至 {{D:us_inflation_2024}}%——这是“储蓄过剩 + 低利率”机制可能被扰动的前兆；真实利率序列在 WB 中仅到 2020 年。</div>
 <p>这张面板把本章的三个机制变成可读的读数：<b>（一）央行购债机制</b>——政府债务从 2008 年的 {{D:us_gov_debt_imf_2008}}% 升至 2024 年的 {{D:us_gov_debt_imf_2024}}%，说明“风险已转入公共部门”；<b>（二）储蓄过剩机制</b>——实际利率长期低位（{{D:us_real_rate_2015}}% / {{D:us_real_rate_2020}}%），支撑了债务的可维持性；<b>（三）生产力希望机制</b>——2023 年通胀回升（{{D:us_inflation_2023}}%）提示利率可能被迫上行，这正是“希望机制”受压的信号。<b>三者共同解释了为何债务没有崩溃，但也没有解决。</b></p>
 
-<div class="warning"><span class="bt">警告 9.4.1　债务永续化的反讽</span>
+<div class="warning"><span class="bt">警告 9.8.1　债务永续化的反讽</span>
 “没有重置”不等于“没有成本”。三个机制的代价分别是：央行的独立性受损、储蓄者的实际回报被压低、以及增长希望落空后的被动调整。因此债务案例的 V 可能<b>长期缓慢上升</b>，而不是突然跳升——这正是“压力管理成功但脆弱性积累”的形态。第 8 章的动态分解（式 8.4）在此得到直接应用：短期冲击项被管理住了，但结构项（ΔΘ + Δκ）仍在上升。</div>
 
 <h4 class="arg">分国对照：债务永续化的三种面孔</h4>
@@ -418,9 +418,9 @@
 <p>“不平等”包含两个不同对象。<b>收入不平等</b>衡量一年内流量（工资、利润、转移支付）的分配；<b>财富集中</b>衡量存量（资产减去负债）的分配。二者的动态可以背离：收入可能因再分配而趋平，财富却因资产收益率高于增长率而继续集中。Θ 关心的是“剩余来自控制而非生产”，因此理论上更贴近<b>财富集中</b>（控制生产资料的存量）而非收入流量。但财富数据质量较差、覆盖更短，因此实践中常以收入不平等作代理。这一替代不是中性的，它可能是本节后面“矛盾”的来源之一。</p>
 
 <div class="define"><span class="bt">定义 9.1　两个不平等</span>
-<b>收入不平等</b>：$\text{Gini}_t = G(y_t)$，$y_t$ 为当年可支配收入分布。<br>
-<b>财富集中</b>：$W^{1\%}_t = \dfrac{\text{前 1\% 家庭净财富}}{\text{全部家庭净财富}}$，为存量比。<br>
-理论上 $\Theta$ 更接近 $W^{1\%}$；实践上 $\text{Gini}$ 的序列更长、更可靠。二者不可互推。</div>
+<b>收入不平等</b>：<math><msub><mi mathvariant="normal">Gini</mi><mi>t</mi></msub><mo>=</mo><mi>G</mi><mo>(</mo><msub><mi>y</mi><mi>t</mi></msub><mo>)</mo></math>，<math><msub><mi>y</mi><mi>t</mi></msub></math> 为当年可支配收入分布。<br>
+<b>财富集中</b>：<math><msubsup><mi>W</mi><mi>t</mi><mrow><mn>1</mn><mo>%</mo></mrow></msubsup><mo>=</mo><mfrac><mtext>前 1% 家庭净财富</mtext><mtext>全部家庭净财富</mtext></mfrac></math>，为存量比。<br>
+理论上 <math><mi>Θ</mi></math> 更接近 <math><msubsup><mi>W</mi><mi>t</mi><mrow><mn>1</mn><mo>%</mo></mrow></msubsup></math>；实践上 <math><mi mathvariant="normal">Gini</mi></math> 的序列更长、更可靠。二者不可互推。</div>
 
 <h4 class="arg">证据呈现：长时段上升，2015 年后分野</h4>
 <p>我们同时使用两条序列——美国收入 Gini（世界银行，1963—2024，质量 A）与美国前 1% 财富份额（Saez–Zucman／WID 近似，1980—2022，质量 B）。长时段上，两条序列都显著上升：Gini 对年份 ρ = +0.89（n = 62，p &lt; 0.001），斜率约 +10.9／百年；前 1% 财富份额 ρ = +0.86（n = 7，p = 0.014）。<b>但把窗口切到 2015 年之后，画面分野。</b>表 9.18 给出断点分析：美国 Gini 的斜率从 2015 年前的 +0.124／年降到 2015 年后的 +0.037／年（约为原来的三成）；前 1% 财富份额的斜率则由 +0.046／年转为 <b>−0.013／年</b>（由升转降）。</p>
@@ -441,14 +441,14 @@
 <h4 class="arg">机制论证：2015 年转折的三种解释与一个判别</h4>
 <p>财富份额由三部分驱动：资产价格、资产构成、以及分配政策。我们可以把前 1% 财富份额的变化写成一个分解式：</p>
 
-<div class="eq"><span class="body"><math display="block"><mi>Δ</mi><msup><mi>W</mi><mn>1</mn><mi>%</mi></msup><mo>≈</mo><mi>Δ</mi><mo>(</mo><mtext>资产价格效应</mtext><mo>)</mo><mo>+</mo><mi>Δ</mi><mo>(</mo><mtext>组合构成效应</mtext><mo>)</mo><mo>+</mo><mi>Δ</mi><mo>(</mo><mtext>税收与转移效应</mtext><mo>)</mo></math></span><span class="num">(J.1)</span></div>
+<div class="eq"><span class="body"><math display="block"><mi>Δ</mi><msup><mi>W</mi><mrow><mn>1</mn><mo>%</mo></mrow></msup><mo>≈</mo><mi>Δ</mi><mo>(</mo><mtext>资产价格效应</mtext><mo>)</mo><mo>+</mo><mi>Δ</mi><mo>(</mo><mtext>组合构成效应</mtext><mo>)</mo><mo>+</mo><mi>Δ</mi><mo>(</mo><mtext>税收与转移效应</mtext><mo>)</mo></math></span><span class="num">(9.1)</span></div>
 <p>上式表示：顶层份额的变化可以分解为“资产涨了多少”、“他们持有哪类资产”与“政策拿走了多少”三部分。基于这一分解，2015 年后的走平有三种互斥或并存的解释。</p>
 <p><b>解释一：资产价格周期。</b>2015 年前后正值低利率时代的顶点与转折，房地产与股票估值见顶后波动加大；若顶层财富高度集中于这两类资产，其份额随价格走平甚至回落是机械的。这一解释预测：<b>当利率与资产价格在 2022 年后重新走高时，份额应恢复上升。</b></p>
 <p><b>解释二：政策转向。</b>2010 年代后期的国际反避税（CRS、BEPS）、疫情转移支付与部分国家的财富税讨论，可能真实地压低了顶层份额。这一解释预测：<b>即使资产价格回升，份额也不恢复上升。</b></p>
 <p><b>解释三：测量改进。</b>近年对离岸财富与资本利得的覆盖改善，可能改变尾部估计，使早期被低估的份额被上修、晚期的增速被“熨平”。这一解释预测：<b>用不同数据来源（税收、遗产、富豪榜）计算的份额趋势应出现系统差异。</b></p>
 <p>三种解释给出三个不同的前瞻性预测，因此<b>这一悬念是可检验的，而不是可以无限拖延的</b>。本书不预判，只把它登记为一个开放的判别：以 2022 年为起点，观察顶层份额在利率回升环境中是否恢复上升。若恢复，解释一或三更可能；若不恢复，解释二更可能。</p>
 
-<div class="warning"><span class="bt">警告 5.3.1　这是对核心命题的直接威胁</span>
+<div class="warning"><span class="bt">警告 9.9.1　这是对核心命题的直接威胁</span>
 如果前 1% 财富份额在 2015 年后真的转入下降，那么“Θ 在当代单调上升”就被部分否证。本节的处理方式是：<b>不掩饰、不解释掉，而是把它登记为一个有明确判别标准的前瞻检验。</b>同时必须指出，即便财富份额走平，其余五个代理仍在上行；这恰恰支持本章的核心论点——<b>Θ 不是单一量，不同侧面可以背离。</b></div>
 
 <h4 class="arg">反驳处理：口径差异是否足以解释转折</h4>
@@ -491,7 +491,7 @@
 </ul>
 <p>这一设计的意义不是“猜对”，而是<b>让框架可以被反驳</b>。若两年后多数信号系统性偏离全部情景，则第 8 章的 V 框架与第 7 章的 κ 机制都需要修改。</p>
 
-<div class="eq"><span class="body"><math display="block"><msub><mi>P</mi><mi>t</mi></msub><mo>(</mo><mtext>情景</mtext><mo>)</mo><mo>∝</mo><msub><mi>P</mi><mi>t</mi><mo>−</mo><mn>1</mn></msub><mo>(</mo><mtext>情景</mtext><mo>)</mo><mo>×</mo><mi>L</mi><mo>(</mo><msub><mtext>信号</mtext><mi>t</mi></msub><mo>|</mo><mtext>情景</mtext><mo>)</mo></math></span><span class="num">(9.1)</span></div>
+<div class="eq"><span class="body"><math display="block"><msub><mi>P</mi><mi>t</mi></msub><mo>(</mo><mtext>情景</mtext><mo>)</mo><mo>∝</mo><msub><mi>P</mi><mrow><mi>t</mi><mo>−</mo><mn>1</mn></mrow></msub><mo>(</mo><mtext>情景</mtext><mo>)</mo><mo>×</mo><mi>L</mi><mo>(</mo><msub><mtext>信号</mtext><mi>t</mi></msub><mo>|</mo><mtext>情景</mtext><mo>)</mo></math></span><span class="num">(9.2)</span></div>
 <p>上式给出一个简单的贝叶斯更新规则：每观察一期信号，就按“该信号在各情景下的似然”更新情景概率。<b>关键是似然必须在看到信号之前登记</b>，否则又会退化为事后附会。本章给出的监测指标与阈值即为预登记的似然基础。</p>
 
 <div class="note"><b>若这条判据错了，会看到什么：</b>若财富集中度在 2015 年后重新走强，Θ 必须分解这个判断就弱了。</div>
