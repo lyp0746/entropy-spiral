@@ -29,8 +29,8 @@
 <h4 class="arg">情景案例：俄罗斯小麦 vs 管道天然气——为什么 Risk(S) 必须冲击特异</h4>
 <p>“俄罗斯没有替代买家，因此极脆弱”是一个常见说法。本章用一个对比检验它。俄罗斯同时是<b>小麦</b>与<b>管道天然气</b>的大出口国，但两者的买家结构完全不同。用 FAOSTAT 详细贸易矩阵实测（完整数据与推导见附录 C）：<b>2021 年俄罗斯小麦的买家 HHI 仅 0.114，有效买家约 8.8 个，最大单一买家占 24.6%</b>——这是一个高度分散的市场；相比之下，俄罗斯输欧天然气依赖少数固定管道，买家几乎不可替换。</p>
 <p>因此，“俄罗斯脆弱”这一问法本身就是错的。正确的问法是：<b>在冲击 S 下，Risk(S) 是多少？</b>小麦禁运下，俄罗斯的替代买家众多（风险主要来自出口量本身）；天然气禁运下，基础设施锁定使替代几乎不可行；金融制裁下，支付通道的单一性又构成另一种集中。同一国家、同一时期，仅因商品与基础设施不同，Risk(S) 就从“中”变到“极高”。这是第 2.7 节风险分解在本章的第一次具体应用。</p>
-<p>把多元化与缓冲合并，图景更清楚：俄罗斯小麦是“买家分散 + 缓冲中等”（2022 年期末库存可支撑 4.2 个月消费），因此风险低于直觉；而越南大米是“买家集中 + 缓冲最薄”（仅 2.0 个月），风险反而高于直觉（完整表见附录 C、D.7.1）。<b>单看集中度会给出误导性的判断</b>——这正是“结构暴露（Exposure）”必须与“适应能力（AdaptiveCapacity）”分开测量的实证理由。</p>
-<div class="datasrc"><b>数据来源：</b>公共文献与统计的二次整理（公开估算 B），框架解读为本书构造（C）。<b>性质：</b>案例诊断（质量 A/B；买家集中度与缓冲月数为实测，其余为定性判断）。<b>数据：</b>FAOSTAT Detailed Trade Matrix（买家集中度）与 USDA PS&D（期末库存）；脚本 <code>analysis/food_trade_diversification.py</code>、<code>analysis/fetch_psd_reserves.py</code>；完整表与推导见附录 C、D.7.1。<b>结论：</b>替代性、缓冲均是（国家 × 商品 × 冲击）的函数，不支持任何全局脆弱性排序。</div>
+<p>把多元化与缓冲合并，图景更清楚：俄罗斯小麦是“买家分散 + 缓冲中等”（2022 年期末库存可支撑 4.2 个月消费），因此风险低于直觉；而越南大米是“买家集中 + 缓冲最薄”（仅 2.0 个月），风险反而高于直觉（完整表见附录 C.7.1）。<b>单看集中度会给出误导性的判断</b>——这正是“结构暴露（Exposure）”必须与“适应能力（AdaptiveCapacity）”分开测量的实证理由。</p>
+<div class="datasrc"><b>数据来源：</b>公共文献与统计的二次整理（公开估算 B），框架解读为本书构造（C）。<b>性质：</b>案例诊断（质量 A/B；买家集中度与缓冲月数为实测，其余为定性判断）。<b>数据：</b>FAOSTAT Detailed Trade Matrix（买家集中度）与 USDA PS&D（期末库存）；脚本 <code>analysis/food_trade_diversification.py</code>、<code>analysis/fetch_psd_reserves.py</code>；完整表与推导见附录 C.7.1。<b>结论：</b>替代性、缓冲均是（国家 × 商品 × 冲击）的函数，不支持任何全局脆弱性排序。</div>
 
 <h4 class="arg">9.1.1　案例选择准则：开了什么，又漏了什么</h4>
 
@@ -121,7 +121,7 @@
 <tr><td class="l">Brent 油价（$／桶，年均）</td><td>{{D:brent_oil_2008}}</td><td>{{D:brent_oil_2011}}</td><td>{{D:brent_oil_2015}}</td><td>{{D:brent_oil_2020}}</td><td>{{D:brent_oil_2022}}</td><td>{{D:brent_oil_2024}}</td><td>{{D:brent_oil_2026}}</td></tr>
 <tr><td class="l">美国政治稳定（WGI）</td><td>{{D:us_polstab_2008}}</td><td>—</td><td>{{D:us_polstab_2015}}</td><td>{{D:us_polstab_2020}}</td><td>{{D:us_polstab_2022}}</td><td>{{D:us_polstab_2024}}</td><td>{{D:us_polstab_2025}}</td></tr>
 </table>
-<div class="datasrc"><b>数据来源：</b>Brent 日度均价聚合为年度均值（用户导出）；WGI 政治稳定估计值（Worldwide Governance Indicators，美国）。<b>证据等级：</b>A。<b>注释：</b>WGI 取值约 −2.5 至 +2.5，越高越稳定；2025 年数据为 WGI 最新可用年份。</div>
+<div class="datasrc"><b>数据来源：</b>Brent 日度均价聚合为年度均值（作者导出）；WGI 政治稳定估计值（Worldwide Governance Indicators，美国）。<b>证据等级：</b>A。<b>注释：</b>WGI 取值约 −2.5 至 +2.5，越高越稳定；2025 年数据为 WGI 最新可用年份。</div>
 <p>两条序列给出了本案例最直接的读数：<b>（一）油价</b>——2011—12 年峰值约 {{D:brent_oil_2011}} 美元，2020 年跌至 {{D:brent_oil_2020}}，2022 年反弹至 {{D:brent_oil_2022}}，2025 年回落至 {{D:brent_oil_2025}}，2026 年又升至 {{D:brent_oil_2026}}——说明能源耦合的冲击是<b>反复而非单向</b>的。<b>（二）政治稳定</b>——美国 WGI 政治稳定从 1996 年的 0.97 降至 2025 年的 {{D:us_polstab_2025}}，其中 2020 年首次转负（{{D:us_polstab_2020}}）——<b>这是一个真实的、持续的下降趋势</b>，支持“美国内部一致性 ι 下降”的判断（与第 8 章的定性输入一致，现已有真实序列支撑）。</p>
 
 <h4 class="arg">数据驱动的历史链条：2008—2026</h4>
@@ -296,7 +296,7 @@
 <tr><th class="l">年份</th><th>2020</th><th>2021</th><th>2022</th><th>2023</th><th>2024</th></tr>
 <tr><td class="l">前五大市值占比（%）</td><td>{{D:ai_top5_share_2020}}</td><td>{{D:ai_top5_share_2021}}</td><td>{{D:ai_top5_share_2022}}</td><td>{{D:ai_top5_share_2023}}</td><td>{{D:ai_top5_share_2024}}</td></tr>
 </table>
-<div class="datasrc"><b>数据来源：</b>前五大科技公司（如 AAPL/MSFT/NVDA/GOOGL 等）市值之和占大盘比例（用户整理）。<b>证据等级：</b>B。<b>注释：</b>2022 年小幅回落（{{D:ai_top5_share_2022}}%）对应科技股调整，2023—2024 年重新上升至 {{D:ai_top5_share_2024}}%——说明 Θ 在短期内并非单调，但四年趋势向上。</div>
+<div class="datasrc"><b>数据来源：</b>前五大科技公司（如 AAPL/MSFT/NVDA/GOOGL 等）市值之和占大盘比例（作者整理）。<b>证据等级：</b>B。<b>注释：</b>2022 年小幅回落（{{D:ai_top5_share_2022}}%）对应科技股调整，2023—2024 年重新上升至 {{D:ai_top5_share_2024}}%——说明 Θ 在短期内并非单调，但四年趋势向上。</div>
 <p>这条真实序列支持本案例的核心判断：<b>AI 集中度在四年内从 {{D:ai_top5_share_2020}}% 升至 {{D:ai_top5_share_2024}}%</b>，且 2022 年的回调说明它会在短期内波动。因此第 5 章的说法（“Θ 上升是强证据、是否不可逆待检”）得到具体数据支撑。</p>
 
 <h4 class="arg">数据驱动的集中化路径：三条机制如何叠加</h4>

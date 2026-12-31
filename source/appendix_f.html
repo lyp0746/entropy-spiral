@@ -6,15 +6,15 @@
 <caption class="cap"><b>表 F.1　本书使用的主要数据源</b></caption>
 <tr><th class="l">数据</th><th class="l">来源</th><th class="l">获取方式</th><th class="l">质量</th></tr>
 <tr><td class="l">美国收入 Gini</td><td class="l">World Bank WDI（SI.POV.GINI）</td><td class="l">API 自动抓取</td><td>A</td></tr>
-<tr><td class="l">净财富前 1% ／ 收入前 1% ／ 后 50% 份额</td><td class="l">WID.world</td><td class="l">用户导出 CSV</td><td>A</td></tr>
+<tr><td class="l">净财富前 1% ／ 收入前 1% ／ 后 50% 份额</td><td class="l">WID.world</td><td class="l">作者导出 CSV</td><td>A</td></tr>
 <tr><td class="l">贸易／GDP、FDI／GDP</td><td class="l">World Bank WDI</td><td class="l">API 自动抓取</td><td>A</td></tr>
 <tr><td class="l">私人部门信贷／GDP</td><td class="l">World Bank WDI（FS.AST.PRVT.GD.ZS）</td><td class="l">API 自动抓取</td><td>A</td></tr>
 <tr><td class="l">政府债务／GDP（中央）</td><td class="l">World Bank WDI（GC.DOD.TOTL.GD.ZS）</td><td class="l">API 自动抓取</td><td>A</td></tr>
 <tr><td class="l">家庭／企业／广义政府债务／GDP</td><td class="l">IMF DataMapper（HH_LS、NFC_LS、GGXWDG_NGDP）</td><td class="l">API 自动抓取</td><td>A</td></tr>
 <tr><td class="l">通胀、实际利率、贷款利率</td><td class="l">World Bank WDI</td><td class="l">API 自动抓取</td><td>A</td></tr>
-<tr><td class="l">Brent 油价（日度→年度）</td><td class="l">用户导出（EIA／公开来源）</td><td class="l">用户导出 CSV</td><td>A</td></tr>
-<tr><td class="l">政治稳定、政府效能、监管质量</td><td class="l">Worldwide Governance Indicators（WGI）</td><td class="l">用户导出 xlsx</td><td>A</td></tr>
-<tr><td class="l">前五大科技公司市值占比</td><td class="l">公开市值整理</td><td class="l">用户整理</td><td>B</td></tr>
+<tr><td class="l">Brent 油价（日度→年度）</td><td class="l">EIA／公开来源</td><td class="l">作者导出 CSV</td><td>A</td></tr>
+<tr><td class="l">政治稳定、政府效能、监管质量</td><td class="l">Worldwide Governance Indicators（WGI）</td><td class="l">作者导出 xlsx</td><td>A</td></tr>
+<tr><td class="l">前五大科技公司市值占比</td><td class="l">公开市值整理</td><td class="l">作者整理</td><td>B</td></tr>
 <tr><td class="l">政体存续时长与制度编码</td><td class="l">Seshat 全球历史数据库（Equinox 2020）</td><td class="l">公开数据 + 脚本抽取（analysis/fetch_seshat.py）</td><td>B</td></tr>
 <tr><td class="l">按来源国分解的商品进口额（芯片 8542、原油 2709、稀土 280530）</td><td class="l">UN Comtrade（comtradeapi.un.org）</td><td class="l">API 自动抓取（analysis/fetch_hhi_comtrade.py，需订阅密钥）</td><td>A</td></tr>
 <tr><td class="l">欧盟天然气进口（自俄罗斯与合计）</td><td class="l">Eurostat nrg_ti_gas</td><td class="l">API 自动抓取（analysis/fetch_eu_gas_dependence.py）</td><td>A</td></tr>
@@ -85,7 +85,7 @@
 <p>监测体系的价值在于<b>可更新</b>。推荐流程：</p>
 <ol>
 <li>每季度重跑 <code>fetch_and_inject.py</code> 与 <code>fetch_imf.py</code>（API 数据），自动刷新。</li>
-<li>每年重新导出 WID／WGI（用户导出），运行 <code>parse_wid.py</code>。</li>
+<li>每年重新导出 WID／WGI（作者导出），运行 <code>parse_wid.py</code>。</li>
 <li>运行 <code>audit.py</code>，核对是否有数值缺失或口径变化。</li>
 <li>在“可证伪登记簿”（第 11 章表 11.4）记录本期信号与判定。</li>
 </ol>
@@ -489,4 +489,3 @@ V 是<b>一个依机制权重合成的指标</b>，权重来自理论而非拟�
 <tr><td class="l">中美经贸磋商转折</td><td class="l">2026-05／07</td><td class="l">κ</td><td class="l">从“全面硬刚”转向“降温”，但供应链已重构</td><td class="l">公开报道（C）</td></tr>
 </table>
 <div class="datasrc"><b>性质：</b>事件定向核对（公开报道，质量 C，方向性）。<b>注释：</b>本表<b>不用于检验命题</b>（未事前登记，不能当证据）；只收录有<b>可查证的官方或权威公开报道</b>的事件，单一来源且无法交叉核实的条目<b>已剔除</b>（不列入）。“已核实 A”仅 openai/math 一行（有仓库原始文件）。它的作用只是说明：本书的诊断在当下仍可定位，而非已经失效。</div>
-

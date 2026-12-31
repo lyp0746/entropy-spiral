@@ -47,4 +47,4 @@ bash scripts/release.sh          # 全量构建（audit→PDF→EPUB→Markdown�
 
 见 `versions/CHANGELOG.md`（最新 v21）。本轮要点：Θ 代理 PCA（表 5.4b）、
 τ 的 MC（表 14.6/14.7、图 14.3）、I₂ 校准规则 R1–R5 与偏差符号审计（表 14.8）、
-命题 14.2 修订、公开登记与机器基线快照（附录 I）。
+命题 14.2 修订、公开登记与机器基线快照（附录 D.5）。

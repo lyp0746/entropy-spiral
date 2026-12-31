@@ -70,7 +70,7 @@
 第 11 章表 11.4 列出前瞻性命题（含 P3.1—3.2 反馈速度、P5.4 拓扑中介、P6.4 进口集中度、Φ、q、V 的方向），在 2027—2030 年用真实数据核对。
 表 11.5 给出“纠错失效（与成功）”案例库（质量 B/C），把命题与具体事件对接，并为未来 δ 量化提供观察集。
 
-τ 与 C 的**三项盲测**（B1—B3）除了附录 I 的登记外，已迁为仓库内可时间戳的公开账本：
+τ 与 C 的**三项盲测**（B1—B3）除了附录 D.2—D.5 的登记外，已迁为仓库内可时间戳的公开账本：
 `docs/preregistration/registry.json`（登记本体）、`docs/preregistration/checkups.csv`（append-only 核销账本）、
 `analysis/preregistration_checkup.py`（校验/进度/追加）、`.github/ISSUE_TEMPLATE/blind-test-checkup.yml`（核销 issue 模板）。
 I₂ 的事后校准遵循第 14.8.3 节规则 R1—R5；τ 的不确定性由蒙特卡洛给出（表 14.6、14.7，`analysis/tau_sensitivity.py`）——
